@@ -10,7 +10,7 @@ This repository is between two versions of the study, and the files do not yet a
 
 ## Overview
 
-This project evaluates the quality of climate-related disclosures by the fifty ASX 50 companies before and after climate reporting became mandatory in Australia. Each company is assessed in two consecutive financial years against fifteen disclosure items drawn from AASB S2 *Climate-related Disclosures*, using a transparent 0–2 coding scheme. A crosswalk in the codebook maps every item to one of the eleven recommended disclosures of the Task Force on Climate-related Financial Disclosures (TCFD), so results can be compared with earlier TCFD-based studies.
+This project evaluates the quality of climate-related disclosures by forty-four ASX 50 companies before and after climate reporting became mandatory in Australia. Each company is assessed in two consecutive financial years against fifteen disclosure items drawn from AASB S2 *Climate-related Disclosures*, using a transparent 0–2 coding scheme. A crosswalk in the codebook maps every item to one of the eleven recommended disclosures of the Task Force on Climate-related Financial Disclosures (TCFD), so results can be compared with earlier TCFD-based studies.
 
 The project is designed as a lightweight, auditable research workflow. The qualitative coding remains a human judgement guided by `codebook.md`, while the Python analysis, statistical tables and figures are reproduced from an audited workbook.
 
@@ -25,13 +25,13 @@ The questions below are proposed for the before-and-after design and are not yet
 
 ## Sample and reporting periods
 
-- **Sample:** 50 ASX 50 constituents identified from the included holdings data, dated 14 August 2026.
+- **Sample:** 44 of the 50 ASX 50 constituents identified from the included holdings data, dated 14 August 2026. Six constituents are screened out because they have no first mandatory period to compare.
 - **Periods:** two per company. The first mandatory period is the first financial year beginning on or after 1 January 2025, which is when AASB S2 and the first reporting group under the Corporations Act 2001 (Cth) begin. The pre-mandate period is the financial year immediately before it.
 - **Unit of analysis:** one company × one period × one disclosure item.
 
-A company's first mandatory period depends on its balance date. For the six companies with a 31 December balance date (GPT, QBE, RIO, SCG, STO, WDS), the year ended 31 December 2025 is the first mandatory period and the year ended 31 December 2024 is the pre-mandate period. For companies with January, March, June, July and September balance dates, the financial year ending in 2025 is the pre-mandate period and the financial year ending in 2026 is the first mandatory period. Section 3 of `codebook.md` gives the full table.
+A company's first mandatory period depends on its balance date. For the five companies with a 31 December balance date (QBE, RIO, SCG, STO, WDS), the year ended 31 December 2025 is the first mandatory period and the year ended 31 December 2024 is the pre-mandate period. For companies with March, June, July and September balance dates, the financial year ending in 2025 is the pre-mandate period and the financial year ending in 2026 is the first mandatory period. Section 3 of `codebook.md` gives the full table.
 
-Five companies are incorporated outside Australia (JHX, LNW, NEM, RMD, XRO) and are not required to prepare a sustainability report under the Act. They are scored for the same financial years and reported as a separate group.
+**Screening.** Five constituents are incorporated outside Australia (JHX, LNW, NEM, RMD, XRO) and are not required to prepare a sustainability report under the Act. GPT is not in the first reporting group. Its 2025 climate statement describes itself as voluntary and says that GPT is deemed a registered scheme and expects to report against AASB S2 from 2027 onwards. None of the six has a mandatory period to compare with a voluntary one, so all six are left out. The first-group status of the remaining companies is confirmed from each company's own report as the reports are located.
 
 **Source material.** In the first mandatory period the source is the statutory sustainability report, which consists of the climate statements, the notes to them and the directors' declaration, together with any report it cross-references. The statutory report may sit inside the annual report or be a standalone document. In the pre-mandate period the source is the annual report and any standalone sustainability, ESG or climate report.
 
@@ -75,15 +75,15 @@ The complete item-level decision rules and exclusions are documented in `codeboo
 ## Work remaining
 
 1. Approve codebook version 3.0, including the judgement calls listed in the pull request that introduced it.
-2. Locate the reports that are not yet in the corpus. These are the reports for the year ended 31 December 2024 for the six December balance dates, and the reports for the first mandatory period for every other company.
+2. Locate the reports that are not yet in the corpus. These are the reports for the year ended 31 December 2024 for the five December balance dates, and the reports for the first mandatory period for every other company.
 3. Calibrate version 3.0 on ten companies in both periods, as section 10 of the codebook describes.
-4. Score all fifty companies in both periods and record document, page, note and elements present for every score in a new workbook.
+4. Score all forty-four companies in both periods and record document, page, note and elements present for every score in a new workbook.
 5. Update `analysis.py` for fifteen items, percentage totals and a paired comparison of the two periods.
 6. Replace `results/`, `figures/` and the results section of this README.
 
 ## Results under codebook version 2.0 (FY2025 reports, TCFD items, superseded)
 
-Everything in this section was produced under codebook version 2.0. It covers one reporting year, FY2025, eleven TCFD recommended disclosures and a maximum of 22 points. For the six December balance dates FY2025 was already a mandatory year, and for the other companies it was a voluntary year, so the section mixes the two regimes. Item codes in this section follow version 2.0. S_b and R_b in particular do not mean what S_b1, S_b2 and R_b mean in version 3.0. The text below is kept as it was written.
+Everything in this section was produced under codebook version 2.0. It covers one reporting year, FY2025, eleven TCFD recommended disclosures and a maximum of 22 points. It covers all fifty constituents, including the six that the current design screens out. For five December balance dates FY2025 was already a mandatory year, and for the other companies it was a voluntary year, so the section mixes the two regimes. The comparison below of six companies "classified as subject to AASB S2" counts GPT among them, and GPT's 2025 statement was voluntary. Item codes in this section follow version 2.0. S_b and R_b in particular do not mean what S_b1, S_b2 and R_b mean in version 3.0. The text below is kept as it was written.
 
 ### Key findings
 

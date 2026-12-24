@@ -2,7 +2,7 @@
 
 Scoring rules for fifteen disclosure items drawn from AASB S2 *Climate-related Disclosures* (AASB, 2024), with a crosswalk to the eleven TCFD recommended disclosures (TCFD, 2017).
 
-**Version 3.0. Draft for approval, not yet applied to any report.** Version 2.0 scored one year of reports against the TCFD recommended disclosures. Version 3.0 scores two periods per company against AASB S2, so that the last voluntary period can be compared with the first mandatory period on one instrument. The revision log at the end records every change. Version 2.0 scores stay in `asx50_coding_workbook_v2_2_auditable.xlsx` and are not overwritten. Version 1.0 scores are kept as `data/scores_v1.csv`, not overwritten.
+**Version 3.0. Draft for approval, not yet applied to any report.** Version 2.0 scored one year of reports against the TCFD recommended disclosures. Version 3.0 scores two periods per company against AASB S2, so that the last voluntary period can be compared with the first mandatory period on one instrument. The revision log at the end records every change. Version 2.0 scores stay in `asx50_coding_workbook_v2_2_auditable.xlsx` and are not overwritten.
 
 The rule I work under: criteria are fixed before coding starts and do not change mid-pass. If they turn out to be unworkable, I change them, log it, and rescore everything already done. That is what happened between versions 1.0 and 2.0. Version 3.0 is a different kind of change. The research question moved from a one-year description to a comparison before and after the mandate, and the instrument moved with it.
 
@@ -34,7 +34,7 @@ AASB S2 has four parts, and they are the four TCFD pillars: governance, strategy
 
 **Which text the paragraph numbers refer to.** Paragraph numbers are those of AASB S2 as made in September 2024. The December 2025 compilation incorporates AASB S2025-1, which applies to annual periods beginning on or after 1 January 2027, with earlier application permitted (AASB, 2025, paras. C1A–C1B). Reports in this study fall under the September 2024 text unless a company states that it applied the amendments early. The amendments that touch a scored item are those to paragraphs 29(a)(ii) and 29(a)(vi)(2) and to the financed emissions guidance, where B62A and B63A were added and AusB63.1 was deleted. I record early application in the evidence note where a company reports it.
 
-**Why items and not pillars.** Pillar-level scoring would be too coarse. Fifty companies across four pillars gives too few possible totals to compare anything, and no way to check whether items meant to measure the same thing behave alike. Clarkson et al. (2008) built their index directly on the GRI guidelines on the same reasoning: an index anchored to a published framework measures better than one invented for the occasion.
+**Why items and not pillars.** Pillar-level scoring would be too coarse. Forty-four companies across four pillars gives too few possible totals to compare anything, and no way to check whether items meant to measure the same thing behave alike. Clarkson et al. (2008) built their index directly on the GRI guidelines on the same reasoning: an index anchored to a published framework measures better than one invented for the occasion.
 
 ## 2. The scale
 
@@ -54,7 +54,7 @@ Ties go to the lower score. Consistent harshness is a bias I can name and discus
 
 **Elements are conjunctive.** Each item below lists the elements a disclosure must contain to score 2, and all of them must be present. Missing one gives a 1. Where an item lists disqualifiers, a disqualifying pattern caps the score at 1 regardless of what else appears. Version 1.0 awarded a 2 for a named body or process plus *any one* supporting detail. Against the ASX 50 that separated nothing: three items scored 2 for all fifty companies, and thirty-eight of fifty sat within a point of the maximum.
 
-**Where the elements come from.** In version 3.0 each element is a sub-paragraph of AASB S2, and the paragraph number follows the element in brackets. Version 2.0 took its elements from the TCFD guidance. Where a threshold is mine and not the standard's, the item says so. The main cases are the 2035 date for an interim target in M_c, the requirement for quantified amounts in S_b2, and the evidence check in R_c. Taking the elements from the standard's own paragraphs is what keeps the criteria from being a standard I invented after seeing the data.
+**Where the elements come from.** In version 3.0 each element is a sub-paragraph of AASB S2, and the paragraph number follows the element in brackets. Version 2.0 took its elements from the TCFD guidance. Where a threshold is mine and not the standard's, the item says so. The main cases are the 2035 date for an interim target in M_c, the three-step rule for amounts in S_b2, and the evidence check in R_c. Taking the elements from the standard's own paragraphs is what keeps the criteria from being a standard I invented after seeing the data.
 
 **Elements are recorded one by one.** The evidence record for every score lists the elements that were present, by number. The item score follows from that list by rule. The list also gives a second measure, the share of elements present, which separates companies inside the wide band that scores 1.
 
@@ -64,11 +64,20 @@ Ties go to the lower score. Consistent harshness is a bias I can name and discus
 
 ## 3. Sample and reporting periods
 
-**Sample.** The fifty constituents of the SPDR S&P/ASX 50 ETF (SFY), from the fund's daily holdings file dated 14 August 2026, less cash and SPI 200 futures. Ticker, name, shares, weight and GICS classification carry into `companies.csv` unchanged. I use the fund's holdings export rather than an index page because it is a dated primary document anyone can download and check.
+**Sampling frame.** The fifty constituents of the SPDR S&P/ASX 50 ETF (SFY), from the fund's daily holdings file dated 14 August 2026, less cash and SPI 200 futures. Ticker, name, shares, weight and GICS classification carry into `companies_from_holdings.csv` unchanged. I use the fund's holdings export rather than an index page because it is a dated primary document anyone can download and check.
+
+**Screening.** The study compares a company's last voluntary period with its first mandatory period, so a company stays in the sample only if the Act required it to report in the first group, which covers financial years commencing from 1 January 2025 to 30 June 2026 (ASIC, 2025, RG 280.33 and Table 2). Two screens follow from that, and they remove six of the fifty.
+
+- **Incorporated outside Australia: JHX, LNW, NEM, RMD, XRO.** The five are incorporated in Ireland, the United States and New Zealand. An entity incorporated in a foreign jurisdiction is not required to prepare a sustainability report under the Act (ASIC, 2025, RG 280.47). These companies have no mandatory period, so there is nothing to compare.
+- **Not in the first reporting group: GPT.** GPT's *Climate and Nature Disclosure Statement 2025* describes itself as a voluntary statement and says that GPT is deemed a registered scheme and expects to report against AASB S2 from 2027 onwards (GPT Group, 2026, p. 3). The first reporting group excludes registered schemes (ASIC, 2025, RG 280.33 and Table 2). Neither the year ended 31 December 2024 nor the year ended 31 December 2025 was mandatory for GPT.
+
+The sample is the remaining forty-four companies. Version 2.0 scored all fifty, and its workbook recorded GPT as a mandatory reporter for 2025, which was wrong.
+
+A company's place in the first group is confirmed from its own report for the first mandatory period, which states the basis on which it was prepared. At 24 December 2026 that check has been made for seven companies. The 2025 reports of QBE, RIO, SCG and WDS and the 2026 reports of SGP, TCL and SIG each present a sustainability or climate report under AASB S2. The other thirty-seven are checked as each report is located. A company found not to be in the first group is removed under the same screen, and the removal is logged.
 
 Index weight proxies company size. The index is float-adjusted market capitalisation weighted, so weight tracks float-adjusted rather than total market capitalisation, and companies with large founder or strategic stakes sit lower than their headline market capitalisation implies. WiseTech and Soul Patts are the clearest cases here.
 
-Weights move daily with share prices, so the snapshot date is part of the method. It falls after the end of both periods for most companies, and about six weeks before the end of the first mandatory period for the four September balance dates. That mismatch touches the size variable only, but it is reason enough to treat the size association as indicative.
+Weights move daily with share prices, so the snapshot date is part of the method. It falls after the end of both periods for most companies, and about seven weeks before the end of the first mandatory period for the four September balance dates. That mismatch touches the size variable only, but it is reason enough to treat the size association as indicative.
 
 **Two periods per company.** The study compares two consecutive financial years for each company.
 
@@ -77,26 +86,25 @@ Weights move daily with share prices, so the snapshot date is part of the method
 
 The Corporations Act brings entities into sustainability reporting in three groups. The first group reports for financial years commencing from 1 January 2025, and it covers an entity that meets at least two of three size tests, which are consolidated revenue of $500 million or more, consolidated gross assets of $1 billion or more, and 500 or more employees (s 292A; ASIC, 2025, RG 280.33 and Table 2). A company's first mandatory period therefore depends on its balance date, not on the label of the financial year.
 
-| Balance date | Australian-incorporated companies in the sample | Pre-mandate period ends | First mandatory period ends |
+| Balance date | Companies in the sample | Pre-mandate period ends | First mandatory period ends |
 |---|---|---|---|
-| 31 December | GPT, QBE, RIO, SCG, STO, WDS | 31 December 2024 | 31 December 2025 |
-| 31 January | SIG | 31 January 2025 | 31 January 2026 |
+| 31 December | QBE, RIO, SCG, STO, WDS | 31 December 2024 | 31 December 2025 |
 | 31 March | ALQ, MQG | 31 March 2025 | 31 March 2026 |
-| 30 June | APA, ASX, BHP, BSL, BXB, CAR, CBA, COH, COL, CPU, CSL, EVN, FMG, GMG, IAG, LYC, MPL, NST, ORG, PLS, QAN, S32, SGP, SHL, SUN, TCL, TLC, TLS, WES, WOW, WTC | 30 June 2025 | 30 June 2026 |
+| 30 June | APA, ASX, BHP, BSL, BXB, CAR, CBA, COH, COL, CPU, CSL, EVN, FMG, GMG, IAG, LYC, MPL, NST, ORG, PLS, QAN, S32, SGP, SHL, SIG, SUN, TCL, TLC, TLS, WES, WOW, WTC | 30 June 2025 | 30 June 2026 |
 | 31 July | SOL | 31 July 2025 | 31 July 2026 |
 | 30 September | ALL, ANZ, NAB, WBC | 30 September 2025 | 30 September 2026 |
 
-Balance dates are those recorded in the version 2.2 workbook. I confirm each one, and the company's status as a first-group entity, against the report for the first mandatory period before scoring it. A company that changed its balance date is placed by the rule above, not by the table.
+SIG is placed with the June balance dates. Its statutory financial year still ends on 31 January, but under ASIC relief it reports for a year ending 30 June. Its *Annual Report 2026* covers 1 July 2025 to 30 June 2026, carries its AASB S2 disclosures, and gives the year ended 30 June 2025 as the comparative (Sigma Healthcare, 2026). The version 2.2 workbook records SIG with a 31 January balance date.
 
-Version 2.0 scored the most recent financial year ending on or before 31 December 2025 for every company. For the six December balance dates that year is the first mandatory period, and for the other Australian-incorporated companies it is the pre-mandate period. Those reports are rescored under version 3.0 in the period they belong to. The six December companies need a report for the year ended 31 December 2024 as well, and every other company needs a report for its first mandatory period.
+The other balance dates are those recorded in the version 2.2 workbook. I confirm each one against the report for the first mandatory period before scoring it. A company that changed its balance date is placed by the rule above, not by the table.
 
-**Companies incorporated outside Australia.** JHX, LNW, NEM, RMD and XRO are incorporated in Ireland, the United States and New Zealand. An entity incorporated in a foreign jurisdiction is not required to prepare a sustainability report under the Act (ASIC, 2025, RG 280.47). The five are scored for the same two financial years as an Australian company with the same balance date. They are reported as a separate group and are left out of the estimate of change for the mandated companies. Five companies cannot support a statistical comparison, so the group is described and not tested.
+Version 2.0 scored the most recent financial year ending on or before 31 December 2025 for every company. For the five December balance dates that year is the first mandatory period, and for the other companies in the sample it is the pre-mandate period. Those reports are rescored under version 3.0 in the period they belong to. The five December companies need a report for the year ended 31 December 2024 as well, and every other company needs a report for its first mandatory period. For SIG, the report scored under version 2.0 is checked against the year ended 30 June 2025 before it is reused.
 
 ## 4. General rules
 
-**Which document, first mandatory period.** I score the sustainability report that the Act requires. It consists of the climate statements for the year, the notes to them, and the directors' declaration (s 296A; ASIC, 2025, RG 280.3). ASIC describes it as the fourth report in the annual report, beside the financial report, the directors' report and the auditor's report, and an entity may prepare it as a standalone document (ASIC, 2025, RG 280.89, RG 280.93). AASB S2 permits information to be included by cross-reference to another report of the same entity (ASIC, 2025, RG 280.86). I follow each cross-reference and score what is there. A voluntary publication that the sustainability report does not cross-reference is not scored. `report_location` records where the content sat.
+**Which document, first mandatory period.** I score the sustainability report that the Act requires. It consists of the climate statements for the year, the notes to them, any further statements required by legislative instrument, and the directors' declaration (s 296A(1); ASIC, 2025, RG 280.3). ASIC describes it as the fourth report in the annual report, beside the financial report, the directors' report and the auditor's report, and an entity may prepare it as a standalone document (ASIC, 2025, RG 280.89, RG 280.93). AASB S2 permits information to be included by cross-reference to another report of the same entity (ASIC, 2025, RG 280.86). I follow each cross-reference and score what is there. A voluntary publication that the sustainability report does not cross-reference is not scored. `report_location` records where the content sat.
 
-**Which document, pre-mandate period.** I read the annual report first, then any standalone sustainability, ESG or climate report. Where both exist I read both, take the higher score, and record both in `sources.csv`.
+**Which document, pre-mandate period.** I read the annual report first, then any standalone sustainability, ESG or climate report. Where both exist I read both, take the higher score, and record both in the evidence record.
 
 The two rules are not the same, and the difference runs against the mandatory period. A pre-mandate score draws on every climate document the company published. A mandatory-period score draws on the statutory report and what it cross-references. I say so wherever a change between the periods is reported.
 
@@ -108,7 +116,7 @@ The two rules are not the same, and the difference runs against the mandatory pe
 
 **Elements must be in the disclosure.** If the risk committee is named on page 40 of the governance section but the climate section never connects it to climate, the element is not satisfied. I score what a reader of the climate disclosure learns.
 
-**Evidence as I go.** Document, page and a one-line reason in `sources.csv` while scoring, not reconstructed afterwards. Each record also carries the numbers of the elements that were present, in a field of its own, so anyone can see why a 1 is not a 2. Under version 2.0 the notes for R_b and S_b were prose with no parseable element field, and those two items dropped out of the element-level analysis. Version 3.0 keeps the element field for every item.
+**Evidence as I go.** Document, page and a one-line reason in the evidence record while scoring, not reconstructed afterwards. Each record also carries the numbers of the elements that were present, in a field of its own, so anyone can see why a 1 is not a 2. Under version 2.0 the notes for R_b and S_b were prose with no parseable element field, and those two items dropped out of the element-level analysis. Version 3.0 keeps the element field for every item.
 
 **Reliefs are recorded and not scored.** AASB S2 gives three reliefs in the first annual reporting period in which an entity applies it. The entity need not give comparative information (para. C3). It may keep a measurement method other than the Greenhouse Gas Protocol if it used that method in the period before (para. C4(a)). It need not disclose Scope 3 emissions, including financed emissions (para. C4(b)). Each relief a company states that it used is recorded in a field of its own. The score does not change: an element that is absent is absent, whatever the reason. The results for M_b and M_fe are reported with and without the Scope 3 and financed emissions elements for that reason. Version 3.0 has no element that asks for a prior-year comparative, because the first mandatory period is every company's first period under the standard.
 
@@ -191,15 +199,15 @@ The two rules are not the same, and the difference runs against the mandatory pe
 
 | Score | Criteria |
 |---|---|
-| 0 | No description of financial effects. |
-| 1 | Financial effects described, one or more element missing. A disclosure that gives qualitative information only scores 1. |
+| 0 | No description of financial effects, or a qualitative description that gives no amounts and no reason for their absence. |
+| 1 | One or more element missing, and either at least one amount is given under element 1 or 3, or the company explains why it has not provided quantitative information (21(a)). |
 | 2 | All three elements. |
 
 1. **Current effects, quantified.** At least one amount or range for how a climate risk or opportunity affected financial position, financial performance or cash flows in the period, tied to a line item or a note in the financial statements (15(a), 16(a), 17). An impairment, a provision, a cost or a capital expenditure figure.
 2. **Next-year carrying amounts.** The risks and opportunities that carry a significant risk of a material adjustment, within the next annual reporting period, to the carrying amounts of assets and liabilities, or a statement that there are none (16(b)).
 3. **Anticipated effects, quantified.** At least one amount or range for an anticipated effect over a stated horizon: investment or disposal plans, planned sources of funding, or the expected change in financial performance or cash flows (15(b), 16(c)–(d), 17).
 
-*Basis:* AASB S2 paragraphs 15 to 21. The requirement for amounts in elements 1 and 3 is stricter than the standard. An entity need not give quantitative information where the effects are not separately identifiable or the measurement uncertainty is too high (para. 19), and for anticipated effects where it lacks the skills, capabilities or resources (para. 20). It must then explain why, give qualitative information that identifies the line items, totals and subtotals affected, and give quantitative information on the combined effects unless that would not be useful (para. 21). A company that relies on these paragraphs scores 1 here, and a field of its own records that it did. I hold the line at amounts because this item exists to separate checkable figures from description.
+*Basis:* AASB S2 paragraphs 15 to 21. The requirement for amounts in elements 1 and 3 is stricter than the standard. An entity need not give quantitative information where the effects are not separately identifiable or the measurement uncertainty is too high (para. 19), and for anticipated effects where it lacks the skills, capabilities or resources (para. 20). It must then explain why, give qualitative information that identifies the line items, totals and subtotals affected, and give quantitative information on the combined effects unless that would not be useful (para. 21). The three scores follow that structure. A company that gives the amounts scores 2. A company that gives qualitative information and explains why it has not quantified scores 1, and a field of its own records which of paragraphs 19 and 20 it relied on. A company that gives qualitative information with no explanation scores 0, because it has neither the amounts nor the explanation the standard asks for in their place. The purpose is to show the gap between the three kinds of disclosure.
 
 *Does not count:* climate "may affect" future results. A capital expenditure figure for sustainability with no climate risk or opportunity attached to it.
 
@@ -328,7 +336,7 @@ Emissions are scored under M_b and not counted twice here.
 
 An entity need not disclose Scope 3 in its first period under the standard (para. C4(b)). Element 2 is scored as absent when it is absent, the relief is recorded, and M_b is reported with and without element 2.
 
-External assurance is noted in `sources.csv` but does not affect this score.
+External assurance is noted in the evidence record but does not affect this score.
 
 ### M_fe Financed emissions
 
@@ -394,21 +402,21 @@ Low scores on M_b and M_fe in the first mandatory period are therefore read agai
 
 ## 9. Climate exposure grouping
 
-Used in analysis only. It played no part in scoring any company.
+Used in analysis only. It played no part in scoring any company. The counts are for the forty-four companies in the sample. Under version 2.0 the groups also held the six companies that section 3 screens out: JHX and NEM in Transition, GPT in Physical, and LNW, RMD and XRO in Baseline.
 
-GICS sectors are not used directly: five of the eleven sectors here hold two companies each, and a mean from two companies moves entirely if either changes.
+GICS sectors are not used directly: five of the eleven sectors here hold one or two companies each, and a mean from two companies moves entirely if either changes.
 
 | Group | n | Definition |
 |---|---|---|
-| Transition | 16 | Revenue tied to emissions-intensive activity; exposed to carbon pricing, policy, technology substitution |
-| Physical | 8 | Assets fixed in place, or supply chains exposed to weather |
+| Transition | 14 | Revenue tied to emissions-intensive activity; exposed to carbon pricing, policy, technology substitution |
+| Physical | 7 | Assets fixed in place, or supply chains exposed to weather |
 | Indirect | 10 | Few own emissions; exposure through lending, underwriting, investment portfolios |
-| Baseline | 16 | Residual: no concentrated climate exposure |
+| Baseline | 13 | Residual: no concentrated climate exposure |
 
-**Transition:** BHP, BSL, EVN, FMG, JHX, LYC, NEM, NST, PLS, RIO, S32, STO, WDS, ORG, APA, QAN.
-**Physical:** GPT, SGP, GMG, SCG, TCL, COL, WOW, BXB.
+**Transition:** BHP, BSL, EVN, FMG, LYC, NST, PLS, RIO, S32, STO, WDS, ORG, APA, QAN.
+**Physical:** SGP, GMG, SCG, TCL, COL, WOW, BXB.
 **Indirect:** ANZ, CBA, NAB, WBC, ASX, MQG, SOL, IAG, QBE, SUN.
-**Baseline:** TLS, CAR, WES, ALL, LNW, TLC, CSL, COH, RMD, SHL, SIG, MPL, ALQ, CPU, WTC, XRO.
+**Baseline:** TLS, CAR, WES, ALL, TLC, CSL, COH, SHL, SIG, MPL, ALQ, CPU, WTC.
 
 The baseline group is a residual, not a benchmark and not a low-exposure sector. It holds software, biotechnology, medical devices, gaming, professional services, telecommunications and retail, and it is internally heterogeneous. Dummy coding requires one group to be omitted so the rest have something to be measured against; which one is omitted changes neither model fit nor predicted scores.
 
@@ -419,7 +427,7 @@ Four assignments are judgement calls, recorded so a reader can disagree with the
 - **SOL to Indirect.** GICS puts it in Financials and it is an investment holding company, though its holdings lean towards coal and resources.
 - **MPL to Baseline.** Health insurance carries none of the property catastrophe exposure IAG, Suncorp and QBE underwrite.
 
-Physical has eight members. Group means involving it are imprecise, and the coefficients move if two or three companies change groups. I say so wherever exposure results appear.
+Physical has seven members. Group means involving it are imprecise, and the coefficients move if two or three companies change groups. I say so wherever exposure results appear.
 
 ## 10. Calibration
 
@@ -429,7 +437,7 @@ Version 2.0 calibrated against the observed range instead. I rescored the five h
 
 They separated. Across all fifty, standard deviation rose from 2.41 to 4.07, companies at maximum fell from 23 to 4, and the range widened from 12–22 to 5–22. No company's score rose on any item under the stricter criteria, which is the check that the revision was applied as written.
 
-Version 3.0 has not been applied to any report. Before the full pass I score ten companies in both periods, the five highest and five lowest totals under version 2.0. An item that shows no variance across those twenty reports sends me back to this file before the other forty companies are scored. Version 3.0 scores are not expected to sit at or below version 2.0 scores item by item, because the elements changed and were not only tightened.
+Version 3.0 has not been applied to any report. Before the full pass I score ten companies in both periods, the five highest and five lowest totals under version 2.0. An item that shows no variance across those twenty reports sends me back to this file before the other thirty-four companies are scored. Version 3.0 scores are not expected to sit at or below version 2.0 scores item by item, because the elements changed and were not only tightened.
 
 ## 11. What this cannot tell you
 
@@ -441,7 +449,7 @@ Version 3.0 has not been applied to any report. Before the full pass I score ten
 
 **The instrument is the mandate.** The pre-mandate reports are scored against requirements that did not yet bind them. A rise in scores shows that disclosure moved towards what AASB S2 asks. It does not show that the reports became more useful to investors.
 
-**No untreated comparison.** Every Australian-incorporated company in the sample is treated as entering the regime in the first group, subject to the check in section 3. The change between the two periods cannot be separated from whatever else changed between those years. The five companies incorporated outside Australia are too few to serve as a control.
+**No untreated comparison.** Every company in the sample entered the regime in the first group. The change between the two periods cannot be separated from whatever else changed between those years. The six companies screened out in section 3 are too few, and too different from the rest, to serve as a control.
 
 **The documents differ between periods.** Section 4 describes the difference and its direction.
 
@@ -469,7 +477,9 @@ Version 3.0 has not been applied to any report. Before the full pass I score ten
 | 2026-08-23 | Documentation only | Added section 3 (sample source, snapshot date, reporting year rule) and section 9 (exposure grouping and its four judgement calls). Fixed section numbering, which skipped 6. | These decisions were made and applied but lived only in the analysis code and README. A codebook that does not record them cannot be audited. No criterion changed, nothing rescored. |
 | 2026-08-23 | R_b, S_b | Recorded in section 4 that these two items' evidence notes are prose rather than the structured present/missing format. | The general rule said every note records present and missing elements. That stopped being true for these two after the notes were rewritten. |
 | 2026-12-24 | All | Version 3.0. Framework changed from the eleven TCFD recommended disclosures to fifteen items drawn from AASB S2. Every element re-sourced to an AASB S2 paragraph. TCFD crosswalk kept as a column in section 1. | The research question changed to a comparison of the last voluntary period with the first mandatory period. Both periods have to be scored against what the mandate asks for. |
-| 2026-12-24 | Section 3 | One reporting year replaced by two periods per company, defined by the first financial year beginning on or after 1 January 2025. Companies incorporated outside Australia reported as a separate group. | Under a single year label, December balance dates are inside the regime and the others are outside it. The comparison has to be made in each company's own first mandatory period. |
+| 2026-12-24 | Section 3 | One reporting year replaced by two periods per company, defined by the first financial year beginning on or after 1 January 2025. | Under a single year label, December balance dates are inside the regime and the others are outside it. The comparison has to be made in each company's own first mandatory period. |
+| 2026-12-24 | Section 3 | Sample screened from fifty to forty-four. JHX, LNW, NEM, RMD and XRO removed as incorporated outside Australia. GPT removed as not in the first reporting group. SIG moved from a 31 January to a 30 June reporting year. Exposure group counts in section 9 updated. | A company outside the first reporting group has no mandatory period to compare. GPT's own 2025 statement says it is voluntary. SIG reports to 30 June under ASIC relief. |
+| 2026-12-24 | Documentation only | References to `data/scores_v1.csv`, `sources.csv` and `companies.csv` removed. | None of those files is in the repository. They are named again when the version 3.0 files exist. |
 | 2026-12-24 | Section 4 | Document rule split by period. The first mandatory period is scored from the statutory sustainability report and what it cross-references. | The statutory report is the document the mandate produces. |
 | 2026-12-24 | Section 4 | Elements present recorded in a field of their own for every item. First-period reliefs recorded and not scored. | Version 2.0 lost R_b and S_b from the element-level analysis. The reliefs explain absent elements without changing what was disclosed. |
 | 2026-12-24 | Section 2 | Totals changed from points out of 22 to a percentage of the points available to each company. | M_fe and M_cc do not apply to every company. |
@@ -478,7 +488,7 @@ Version 3.0 has not been applied to any report. Before the full pass I score ten
 | 2026-12-24 | S_a | Horizons tied to planning horizons added (10(d)). Risks must be classified as physical or transition (10(b)). A specific opportunity made an element of its own. | Sub-paragraphs of paragraph 10. |
 | 2026-12-24 | S_b | Split into S_b1 and S_b2. | AASB S2 sets out effects on business model, value chain, strategy and decision-making (paras. 13–14) apart from effects on financial position, financial performance and cash flows (paras. 15–21). Under version 2.0 one figure or one decision earned a 2, so a company could score full marks with no financial effect disclosed. |
 | 2026-12-24 | S_b1 | New. Named areas affected, concentration, a named risk linked to a named response, and resourcing. | Paragraphs 13 and 14. The link between a risk and a response moved here from R_b. |
-| 2026-12-24 | S_b2 | New. Quantified current effects, next-year carrying amounts, quantified anticipated effects. Qualitative-only disclosure scores 1. | Paragraphs 15 to 21. The requirement for amounts is my threshold and is stricter than paragraphs 19 to 21 allow. |
+| 2026-12-24 | S_b2 | New. Quantified current effects, next-year carrying amounts, quantified anticipated effects. A qualitative disclosure scores 1 when the company explains why it has not quantified, and 0 when it does not. | Paragraphs 15 to 21. Paragraphs 19 to 21 allow qualitative information only with an explanation, so the three scores separate amounts, explained absence and unexplained absence. |
 | 2026-12-24 | S_tp | New. Plan identified, key assumptions, dependencies, actions tied to targets. | Paragraph 14(a)(iv) and (v). |
 | 2026-12-24 | S_c | The two-scenario element re-sourced from AASB S2 to the Corporations Act, s 296D(2B), with the higher scenario at 2.5°C or more. Key assumptions (22(b)(ii)) and capacity to adjust (22(a)(iii)) added. The sentence on three years of transitional relief removed. | AASB S2 does not specify scenario temperatures. The Act does. AASB S2 gives no transitional relief for scenario analysis. |
 | 2026-12-24 | R_a | "Who and how often" removed. Use of scenario analysis (25(a)(ii)) and prioritisation against other risks (25(a)(iv)) added. | Paragraph 25(a) does not ask who or how often. It asks for the two added elements. |
@@ -508,7 +518,11 @@ Clarkson, P. M., Li, Y., Richardson, G. D., & Vasvari, F. P. (2008). Revisiting 
 
 *Corporations Act 2001* (Cth).
 
+GPT Group. (2026). *Climate and nature disclosure statement 2025*. https://www.gpt.com.au/sites/default/files/inline-uploads/Climate%20and%20Nature%20Disclosure%20Statement%202025_1.pdf
+
 IFRS Foundation. (2023). *Comparison: IFRS S2 Climate-related Disclosures with the TCFD recommendations*. IFRS Foundation. https://cdn.ifrs.org/content/dam/ifrs/supporting-implementation/ifrs-s2/ifrs-s2-comparison-tcfd-july2023.pdf
+
+Sigma Healthcare Limited. (2026). *Annual report 2026*. https://announcements.asx.com.au/asxpdf/20260827/pdf/0739hmf8jw17dh.pdf
 
 Task Force on Climate-related Financial Disclosures. (2017). *Recommendations of the Task Force on Climate-related Financial Disclosures*. Financial Stability Board.
 
