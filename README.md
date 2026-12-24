@@ -1,50 +1,91 @@
-# ASX 50 FY2025 Climate-Disclosure Quality Analysis
+# ASX 50 climate disclosure before and after mandatory reporting under AASB S2
+
+## Status at 24 December 2026
+
+This repository is between two versions of the study, and the files do not yet agree with each other.
+
+- `codebook.md` is at version 3.0, a draft awaiting approval. It scores fifteen items drawn from AASB S2 in two periods per company. No report has been scored under it.
+- `analysis.py`, `asx50_coding_workbook_v2_2_auditable.xlsx`, `results/` and `figures/` still implement codebook version 2.0, which scored one year of reports against the eleven TCFD recommended disclosures.
+- Every number in this README sits under the heading "Results under codebook version 2.0" and predates version 3.0. Those numbers describe FY2025 reports on a 22-point TCFD scale. They are not results of the before-and-after study and they will be replaced after rescoring.
 
 ## Overview
 
-This project evaluates the quality of FY2025 climate-related disclosures by 50 ASX 50 companies. Each company is assessed against the 11 recommended disclosures in the Task Force on Climate-related Financial Disclosures (TCFD) framework using a transparent 0–2 coding scheme.
+This project evaluates the quality of climate-related disclosures by the fifty ASX 50 companies before and after climate reporting became mandatory in Australia. Each company is assessed in two consecutive financial years against fifteen disclosure items drawn from AASB S2 *Climate-related Disclosures*, using a transparent 0–2 coding scheme. A crosswalk in the codebook maps every item to one of the eleven recommended disclosures of the Task Force on Climate-related Financial Disclosures (TCFD), so results can be compared with earlier TCFD-based studies.
 
-The project is designed as a lightweight, auditable research workflow. The qualitative coding remains a human judgement guided by `codebook.md`, while the Python analysis, statistical tables and figures can be reproduced from the audited workbook.
+The project is designed as a lightweight, auditable research workflow. The qualitative coding remains a human judgement guided by `codebook.md`, while the Python analysis, statistical tables and figures are reproduced from an audited workbook.
 
 ## Research questions
 
-1. **Q1 — Overall disclosure quality:** What is the level and distribution of total disclosure scores?
-2. **Q2 — Framework coverage:** Is disclosure quality even across the 11 TCFD recommended disclosures and four pillars?
-3. **Q3 — Company characteristics:** Is disclosure quality associated with company size or climate-exposure type?
-4. **Q4 — Concentration of score gaps:** In which recommended disclosures are the largest aggregate score gaps found?
+The questions below are proposed for the before-and-after design and are not yet final.
 
-## Sample and reporting period
+1. **Level:** What was the level and distribution of disclosure scores in the last voluntary period and in the first mandatory period?
+2. **Change:** How did scores change between the two periods, in total and for each of the fifteen items?
+3. **Concentration:** Which items account for the largest remaining score gaps in the first mandatory period?
+4. **Company characteristics:** Is the change in score associated with company size or climate-exposure type?
 
-- **Sample:** 50 ASX 50 constituents identified from the included holdings data.
-- **Reporting period:** FY2025.
-- **Unit of analysis:** One company × one TCFD recommended disclosure.
-- **Coding observations:** 50 companies × 11 items = 550 company-item assessments.
-- **Source material:** FY2025 annual reports and, where available, standalone climate or sustainability disclosures.
+## Sample and reporting periods
+
+- **Sample:** 50 ASX 50 constituents identified from the included holdings data, dated 14 August 2026.
+- **Periods:** two per company. The first mandatory period is the first financial year beginning on or after 1 January 2025, which is when AASB S2 and the first reporting group under the Corporations Act 2001 (Cth) begin. The pre-mandate period is the financial year immediately before it.
+- **Unit of analysis:** one company × one period × one disclosure item.
+
+A company's first mandatory period depends on its balance date. For the six companies with a 31 December balance date (GPT, QBE, RIO, SCG, STO, WDS), the year ended 31 December 2025 is the first mandatory period and the year ended 31 December 2024 is the pre-mandate period. For companies with January, March, June, July and September balance dates, the financial year ending in 2025 is the pre-mandate period and the financial year ending in 2026 is the first mandatory period. Section 3 of `codebook.md` gives the full table.
+
+Five companies are incorporated outside Australia (JHX, LNW, NEM, RMD, XRO) and are not required to prepare a sustainability report under the Act. They are scored for the same financial years and reported as a separate group.
+
+**Source material.** In the first mandatory period the source is the statutory sustainability report, which consists of the climate statements, the notes to them and the directors' declaration, together with any report it cross-references. The statutory report may sit inside the annual report or be a standalone document. In the pre-mandate period the source is the annual report and any standalone sustainability, ESG or climate report.
 
 The holdings source and processed company list are included in:
 
 - `holdings-daily-au-en-sfy.xlsx`
 - `companies_from_holdings.csv`
 
-The report locations for every company are recorded in the `Sources` sheet of `asx50_coding_workbook_v2_2_auditable.xlsx`.
-
 ## Scoring method
 
-Each of the 11 recommended disclosures is scored from 0 to 2:
+Each item is scored from 0 to 2:
 
-- **0:** The disclosure does not satisfy the minimum codebook requirement.
-- **1:** The disclosure is present but general, incomplete or insufficiently specific.
-- **2:** The disclosure satisfies the item-specific requirements in the codebook.
+- **0:** Nothing is disclosed.
+- **1:** The disclosure is present but one or more of the elements listed for the item is missing.
+- **2:** Every element listed for the item is present.
 
-The maximum company score is therefore:
+The fifteen items are listed below. Each element in the codebook cites the AASB S2 paragraph it comes from.
 
-```text
-11 items × 2 points = 22 points
-```
+| Item | Short name | AASB S2 paragraphs | TCFD recommended disclosure |
+|---|---|---|---|
+| G_a | Governance body oversight | 6(a) | Governance (a) |
+| G_b | Management's role | 6(b) | Governance (b) |
+| S_a | Risks, opportunities and time horizons | 10 | Strategy (a) |
+| S_b1 | Effects on business model, value chain, strategy and decision-making | 13, 14(a)(i)–(iii), 14(b) | Strategy (b) |
+| S_b2 | Effects on financial position, financial performance and cash flows | 15–21 | Strategy (b) |
+| S_tp | Transition plan | 14(a)(iv)–(v) | Strategy (b) |
+| S_c | Climate resilience | 22, with Corporations Act s 296D(2B) | Strategy (c) |
+| R_a | Identifying, assessing and prioritising risks | 25(a)(i)–(iv) | Risk Management (a) |
+| R_b | Monitoring risks, process changes, and opportunities | 25(a)(v)–(vi), 25(b) | Risk Management (b) |
+| R_c | Integration into overall risk management | 25(c) | Risk Management (c) |
+| M_a | Cross-industry metrics other than emissions | 29(b)–(g) | Metrics and Targets (a) |
+| M_b | Scope 1, 2 and 3 emissions | 29(a) | Metrics and Targets (b) |
+| M_fe | Financed emissions | 29(a)(vi)(2), B58–B63 | Metrics and Targets (b) |
+| M_c | Targets and performance | 33–36 | Metrics and Targets (c) |
+| M_cc | Planned use of carbon credits | 36(e) | Metrics and Targets (c) |
 
-The complete item-level decision rules and exclusions are documented in `codebook.md`. The workbook `Sources` sheet records the score, document, page and company-specific evidence note for every one of the 550 coding decisions.
+M_fe applies only to companies with asset management, commercial banking or insurance activities, and M_cc applies only to companies with a net emissions target. A company's total is therefore the points it earned as a percentage of the points available to it.
 
-## Key findings
+The complete item-level decision rules and exclusions are documented in `codebook.md`. A score records whether the listed elements are present in the disclosure. It is not a finding on whether a company complied with AASB S2.
+
+## Work remaining
+
+1. Approve codebook version 3.0, including the judgement calls listed in the pull request that introduced it.
+2. Locate the reports that are not yet in the corpus. These are the reports for the year ended 31 December 2024 for the six December balance dates, and the reports for the first mandatory period for every other company.
+3. Calibrate version 3.0 on ten companies in both periods, as section 10 of the codebook describes.
+4. Score all fifty companies in both periods and record document, page, note and elements present for every score in a new workbook.
+5. Update `analysis.py` for fifteen items, percentage totals and a paired comparison of the two periods.
+6. Replace `results/`, `figures/` and the results section of this README.
+
+## Results under codebook version 2.0 (FY2025 reports, TCFD items, superseded)
+
+Everything in this section was produced under codebook version 2.0. It covers one reporting year, FY2025, eleven TCFD recommended disclosures and a maximum of 22 points. For the six December balance dates FY2025 was already a mandatory year, and for the other companies it was a voluntary year, so the section mixes the two regimes. Item codes in this section follow version 2.0. S_b and R_b in particular do not mean what S_b1, S_b2 and R_b mean in version 3.0. The text below is kept as it was written.
+
+### Key findings
 
 - The mean disclosure score was **16.40 out of 22**, equivalent to **74.5%** of the maximum available score.
 - The median was **17.50**, the observed range was **5–22**, and four companies received the maximum score.
@@ -54,15 +95,15 @@ The complete item-level decision rules and exclusions are documented in `codeboo
 - The largest aggregate disclosure gaps occurred in **M_a, S_c, G_b and R_b**.
 - Cronbach's alpha was **0.861**, indicating relatively high internal consistency, although the items are ordinal and cover multiple TCFD dimensions.
 
-## Results
+### Results
 
-### Q1 — Overall level and distribution
+#### Q1 — Overall level and distribution
 
 The mean total score was 16.40 and the median was 17.50. The median exceeded the mean, and the distribution was negatively skewed, indicating that most companies were concentrated toward the higher end of the scale while a smaller group of low-scoring companies reduced the mean.
 
 The Shapiro–Wilk test rejected normality (p = 0.007). Non-parametric statistics are therefore emphasised where appropriate.
 
-### Q2 — Coverage across the TCFD framework
+#### Q2 — Coverage across the TCFD framework
 
 Mean item scores ranged from 1.14 to 1.68:
 
@@ -82,7 +123,7 @@ Mean item scores ranged from 1.14 to 1.68:
 
 The Friedman test indicated that item-level scores were not evenly distributed across the framework (χ² = 51.5, p < 0.001). Metrics & Targets had the lowest mean pillar score, while Risk Management had the highest, although the differences between pillar means were modest.
 
-### Q3 — Company size and climate exposure
+#### Q3 — Company size and climate exposure
 
 Company size was the most consistent correlate of disclosure quality:
 
@@ -111,7 +152,7 @@ Additional descriptive comparisons show:
 - The six companies classified as subject to AASB S2 had a mean score of 20.00, compared with 15.91 for the remaining companies. This small-group comparison does not isolate a regulatory effect.
 - Domicile comparisons are not interpreted because almost all companies were Australian and the foreign-domicile groups were very small.
 
-### Q4 — Concentration of disclosure score gaps
+#### Q4 — Concentration of disclosure score gaps
 
 Q4 calculates score points lost relative to every company receiving the maximum score of 2 on each item. It does not attempt to parse standardised `Missing:` phrases from the natural-language evidence notes.
 
@@ -131,7 +172,7 @@ Q4 calculates score points lost relative to every company receiving the maximum 
 
 The largest gap occurred in M_a, followed by S_c. This indicates that the most common weaknesses concerned climate-related metrics and scenario analysis. G_b and R_b also represented substantial gaps, including management responsibility and explicit links between identified risks and management responses.
 
-## Interpretation
+### Interpretation
 
 Company size was the most stable correlate of climate-disclosure quality. Larger companies may have greater reporting capacity and may face stronger regulatory, investor and public scrutiny. However, the cross-sectional design does not establish that company size causes better disclosure.
 
@@ -139,7 +180,7 @@ Climate-exposure type also contained information beyond company size. Transition
 
 The findings also show that disclosure weaknesses were concentrated in particular parts of the TCFD framework rather than evenly distributed. Many companies mentioned climate change, but fewer provided sufficiently specific metrics, scenario analysis or explicit risk-response linkages to obtain the maximum score under the codebook.
 
-## Conclusion
+### Conclusion
 
 ASX 50 companies generally provided relatively mature FY2025 climate-related disclosures, but quality varied substantially across companies and recommended disclosure items.
 
@@ -165,9 +206,13 @@ The most important remaining disclosure gaps concerned climate-related metrics, 
 └── figures/
 ```
 
+`codebook.md` is at version 3.0. The workbook, `analysis.py`, `results/` and `figures/` are at version 2.0 until rescoring is complete. The workbook `Sources` sheet records the score, document, page and company-specific evidence note for each of the 550 version 2.0 coding decisions.
+
 The local `ASX50_annual_report/` directory contains the underlying reports but is excluded from Git because the verified corpus is approximately 915 MB and consists largely of third-party copyrighted documents. The `Sources` sheet in the coding workbook records the document and page for every coding decision, so each score can be traced back to the original report.
 
-## Reproducing the analysis
+## Reproducing the version 2.0 analysis
+
+The steps below reproduce the version 2.0 tables and figures from the version 2.2 workbook. They do not produce results for the before-and-after design.
 
 Python 3.11 or later is recommended.
 
@@ -235,6 +280,8 @@ Auditability is instead provided through three linked components:
 The strongest future extension would be a second independent coder and an inter-rater reliability statistic such as weighted Cohen's kappa.
 
 ## Limitations
+
+Section 11 of `codebook.md` sets out the limitations of the before-and-after design. The limitations below were written for the version 2.0 results.
 
 - The analysis covers one reporting year and 50 companies.
 - The design is cross-sectional and does not support causal inference.
