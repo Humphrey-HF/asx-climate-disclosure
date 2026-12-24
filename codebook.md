@@ -1,14 +1,14 @@
 # Codebook
 
-Scoring rules for fifteen disclosure items drawn from AASB S2 *Climate-related Disclosures* (AASB, 2024), with a crosswalk to the eleven TCFD recommended disclosures (TCFD, 2017).
+Scoring rules for fourteen disclosure items drawn from AASB S2 *Climate-related Disclosures* (AASB, 2024), and one descriptive indicator for transition plans, with a crosswalk to the eleven TCFD recommended disclosures (TCFD, 2017).
 
 **Version 3.0. Draft for approval, not yet applied to any report.** Version 2.0 scored one year of reports against the TCFD recommended disclosures. Version 3.0 scores two periods per company against AASB S2, so that the last voluntary period can be compared with the first mandatory period on one instrument. The revision log at the end records every change. Version 2.0 scores stay in `asx50_coding_workbook_v2_2_auditable.xlsx` and are not overwritten.
 
 The rule I work under: criteria are fixed before coding starts and do not change mid-pass. If they turn out to be unworkable, I change them, log it, and rescore everything already done. That is what happened between versions 1.0 and 2.0. Version 3.0 is a different kind of change. The research question moved from a one-year description to a comparison before and after the mandate, and the instrument moved with it.
 
-## 1. The fifteen items
+## 1. The fourteen items and one indicator
 
-AASB S2 has four parts, and they are the four TCFD pillars: governance, strategy, risk management, and metrics and targets. The fifteen items sit beneath them. Thirteen apply to every company. Two apply only where the requirement itself is conditional.
+AASB S2 has four parts, and they are the four TCFD pillars: governance, strategy, risk management, and metrics and targets. The fourteen scored items sit beneath them. Twelve apply to every company. Two apply only where the requirement itself is conditional. The transition plan is recorded as a descriptive indicator and does not enter a company's total.
 
 | Item | Short name | AASB S2 paragraphs | TCFD recommended disclosure | Version 2.0 item | Applies to |
 |---|---|---|---|---|---|
@@ -17,7 +17,7 @@ AASB S2 has four parts, and they are the four TCFD pillars: governance, strategy
 | S_a | Risks, opportunities and time horizons | 10(a)–(d) | Strategy (a) | S_a | All |
 | S_b1 | Effects on business model, value chain, strategy and decision-making | 13(a)–(b), 14(a)(i)–(iii), 14(b) | Strategy (b) | S_b, elements 1 and 3, and R_b, element 2 | All |
 | S_b2 | Effects on financial position, financial performance and cash flows | 15–21 | Strategy (b) | S_b, elements 2 and 3 | All |
-| S_tp | Transition plan | 14(a)(iv)–(v) | Strategy (b) | None | All |
+| S_tp | Transition plan, descriptive indicator, not in the total | 14(a)(iv)–(v) | Strategy (b) | None | All |
 | S_c | Climate resilience | 22, with Corporations Act s 296D(2B) | Strategy (c) | S_c | All |
 | R_a | Identifying, assessing and prioritising risks | 25(a)(i)–(iv) | Risk Management (a) | R_a | All |
 | R_b | Monitoring risks, process changes, and opportunities | 25(a)(v)–(vi), 25(b) | Risk Management (b) | R_b, redefined | All |
@@ -58,7 +58,7 @@ Ties go to the lower score. Consistent harshness is a bias I can name and discus
 
 **Elements are recorded one by one.** The evidence record for every score lists the elements that were present, by number. The item score follows from that list by rule. The list also gives a second measure, the share of elements present, which separates companies inside the wide band that scores 1.
 
-**Conditional items and the total.** M_fe and M_cc are scored only for the companies they apply to and are left blank for the rest. A company's total is the points it earned as a percentage of the points available to it, which is twice the number of items that apply. Totals under version 3.0 are therefore percentages, not points out of 22.
+**Conditional items and the total.** M_fe and M_cc are scored only for the companies they apply to and are left blank for the rest. A company's total is the points it earned as a percentage of the points available to it, which is twice the number of scored items that apply. S_tp is not a scored item and is outside the total. Totals under version 3.0 are therefore percentages, not points out of 22.
 
 **A score is not a compliance finding.** AASB S2 asks for information that is material, lets an entity omit some quantitative information on stated conditions, and gives relief in the first period. A score of 1 means that an element in this codebook was absent from the disclosure. It does not mean that the company failed to comply with AASB S2.
 
@@ -211,22 +211,29 @@ The two rules are not the same, and the difference runs against the mandatory pe
 
 *Does not count:* climate "may affect" future results. A capital expenditure figure for sustainability with no climate risk or opportunity attached to it.
 
-### S_tp Transition plan
+### S_tp Transition plan (descriptive indicator)
 
-| Score | Criteria |
-|---|---|
-| 0 | No transition plan disclosed. |
-| 1 | A plan disclosed, one or more element missing. |
-| 2 | All four elements. |
+S_tp is recorded for every company in both periods. It is not scored on the 0 to 2 scale and does not enter the total. AASB S2 asks for information about any transition plan the entity has, and it does not require an entity to have one (14(a)(iv)). A score of 0 for a company with no plan would measure whether the company has a plan, not how well it discloses. The report also rarely shows whether a company has no plan or has one and does not disclose it, and one coder cannot settle that reliably.
 
-1. **A plan identified.** The company states that it has a climate-related transition plan and sets it out in the report or in a cross-referenced document (14(a)(iv)). AASB S2 defines a transition plan as an aspect of the entity's overall strategy that lays out its targets, actions or resources for its transition towards a lower-carbon economy.
-2. **Key assumptions.** The assumptions used in developing the plan: a carbon price path, a technology cost, a policy setting, a demand outlook (14(a)(iv)).
-3. **Dependencies.** What the plan relies on that the company does not control: a technology reaching scale, grid decarbonisation, a supplier or customer action, a permit or policy (14(a)(iv)).
-4. **Actions tied to targets.** How the company plans to achieve its climate targets, with named actions linked to a named target (14(a)(v)).
+Two things are recorded.
 
-*Basis:* AASB S2 paragraphs 14(a)(iv) and 14(a)(v). The standard asks for information about any transition plan the entity has. It does not require an entity to have one. A company with no plan scores 0 here, and a field of its own records whether the company states that it has none, so the item can be dropped for those companies in a sensitivity check.
+**Whether a plan is disclosed.** One of three values.
 
-*Does not count:* a net zero commitment with no plan behind it. A decarbonisation roadmap graphic with no assumptions or dependencies stated.
+- **Disclosed.** The company states that it has a climate-related transition plan and sets it out in the report or in a cross-referenced document. AASB S2 defines a transition plan as an aspect of the entity's overall strategy that lays out its targets, actions or resources for its transition towards a lower-carbon economy.
+- **Stated none.** The company states that it has no transition plan.
+- **Silent.** The report says nothing either way.
+
+**How specific the disclosed plan is.** For a company in the first category, each of three elements is recorded as present or absent, which gives a count from 0 to 3.
+
+1. **Key assumptions.** The assumptions used in developing the plan: a carbon price path, a technology cost, a policy setting, a demand outlook (14(a)(iv)).
+2. **Dependencies.** What the plan relies on that the company does not control: a technology reaching scale, grid decarbonisation, a supplier or customer action, a permit or policy (14(a)(iv)).
+3. **Actions tied to targets.** How the company plans to achieve its climate targets, with named actions linked to a named target (14(a)(v)).
+
+*Basis:* AASB S2 paragraphs 14(a)(iv) and 14(a)(v).
+
+*Does not count as a disclosed plan:* a net zero commitment with no plan behind it. A decarbonisation roadmap graphic with no targets, actions or resources attached.
+
+The indicator is reported on its own: the number of companies in each of the three categories in each period, and the distribution of the count among companies with a disclosed plan.
 
 ### S_c Climate resilience
 
@@ -398,7 +405,7 @@ Version 2.0 said that scenario analysis and Scope 3 have transitional relief for
 
 The three-year period belongs to the Corporations Act, and it concerns liability and not disclosure. A statement about Scope 3 emissions, scenario analysis or a transition plan, made in a sustainability report to comply with a sustainability standard, is protected from legal action other than criminal proceedings and proceedings brought by ASIC, for financial years commencing from 1 January 2025 to 31 December 2027 (s 1707D; ASIC, 2025, RG 280.61–280.63). Statements about the future that relate to climate have the same protection for financial years commencing in 2025. In the same three years the directors declare that the entity has taken reasonable steps to ensure the report complies, where they will later declare that it does comply (ASIC, 2025, RG 280.58–280.59). None of this removes a disclosure requirement.
 
-Low scores on M_b and M_fe in the first mandatory period are therefore read against the first-period relief in paragraph C4(b), not against a three-year phase-in. Low scores on S_c and S_tp have no relief behind them.
+Low scores on M_b and M_fe in the first mandatory period are therefore read against the first-period relief in paragraph C4(b), not against a three-year phase-in. Low scores on S_c have no relief behind them.
 
 ## 9. Climate exposure grouping
 
@@ -476,7 +483,7 @@ Version 3.0 has not been applied to any report. Before the full pass I score ten
 | 2026-08-18 | M_c | Quantified progress and linkage to a disclosed metric now required. | Version 1.0 asked for progress but not a number, which "on track" met. |
 | 2026-08-23 | Documentation only | Added section 3 (sample source, snapshot date, reporting year rule) and section 9 (exposure grouping and its four judgement calls). Fixed section numbering, which skipped 6. | These decisions were made and applied but lived only in the analysis code and README. A codebook that does not record them cannot be audited. No criterion changed, nothing rescored. |
 | 2026-08-23 | R_b, S_b | Recorded in section 4 that these two items' evidence notes are prose rather than the structured present/missing format. | The general rule said every note records present and missing elements. That stopped being true for these two after the notes were rewritten. |
-| 2026-12-24 | All | Version 3.0. Framework changed from the eleven TCFD recommended disclosures to fifteen items drawn from AASB S2. Every element re-sourced to an AASB S2 paragraph. TCFD crosswalk kept as a column in section 1. | The research question changed to a comparison of the last voluntary period with the first mandatory period. Both periods have to be scored against what the mandate asks for. |
+| 2026-12-24 | All | Version 3.0. Framework changed from the eleven TCFD recommended disclosures to fourteen scored items drawn from AASB S2 and one descriptive indicator. Every element re-sourced to an AASB S2 paragraph. TCFD crosswalk kept as a column in section 1. | The research question changed to a comparison of the last voluntary period with the first mandatory period. Both periods have to be scored against what the mandate asks for. |
 | 2026-12-24 | Section 3 | One reporting year replaced by two periods per company, defined by the first financial year beginning on or after 1 January 2025. | Under a single year label, December balance dates are inside the regime and the others are outside it. The comparison has to be made in each company's own first mandatory period. |
 | 2026-12-24 | Section 3 | Sample screened from fifty to forty-four. JHX, LNW, NEM, RMD and XRO removed as incorporated outside Australia. GPT removed as not in the first reporting group. SIG moved from a 31 January to a 30 June reporting year. Exposure group counts in section 9 updated. | A company outside the first reporting group has no mandatory period to compare. GPT's own 2025 statement says it is voluntary. SIG reports to 30 June under ASIC relief. |
 | 2026-12-24 | Documentation only | References to `data/scores_v1.csv`, `sources.csv` and `companies.csv` removed. | None of those files is in the repository. They are named again when the version 3.0 files exist. |
@@ -489,7 +496,7 @@ Version 3.0 has not been applied to any report. Before the full pass I score ten
 | 2026-12-24 | S_b | Split into S_b1 and S_b2. | AASB S2 sets out effects on business model, value chain, strategy and decision-making (paras. 13–14) apart from effects on financial position, financial performance and cash flows (paras. 15–21). Under version 2.0 one figure or one decision earned a 2, so a company could score full marks with no financial effect disclosed. |
 | 2026-12-24 | S_b1 | New. Named areas affected, concentration, a named risk linked to a named response, and resourcing. | Paragraphs 13 and 14. The link between a risk and a response moved here from R_b. |
 | 2026-12-24 | S_b2 | New. Quantified current effects, next-year carrying amounts, quantified anticipated effects. A qualitative disclosure scores 1 when the company explains why it has not quantified, and 0 when it does not. | Paragraphs 15 to 21. Paragraphs 19 to 21 allow qualitative information only with an explanation, so the three scores separate amounts, explained absence and unexplained absence. |
-| 2026-12-24 | S_tp | New. Plan identified, key assumptions, dependencies, actions tied to targets. | Paragraph 14(a)(iv) and (v). |
+| 2026-12-24 | S_tp | New, as a descriptive indicator outside the total. Records whether a transition plan is disclosed, stated as absent or not mentioned, and for a disclosed plan whether key assumptions, dependencies and actions tied to targets are present. | Paragraph 14(a)(iv) and (v). The standard does not require an entity to have a plan, so a 0 for a company without one would measure having a plan and not disclosure quality. |
 | 2026-12-24 | S_c | The two-scenario element re-sourced from AASB S2 to the Corporations Act, s 296D(2B), with the higher scenario at 2.5°C or more. Key assumptions (22(b)(ii)) and capacity to adjust (22(a)(iii)) added. The sentence on three years of transitional relief removed. | AASB S2 does not specify scenario temperatures. The Act does. AASB S2 gives no transitional relief for scenario analysis. |
 | 2026-12-24 | R_a | "Who and how often" removed. Use of scenario analysis (25(a)(ii)) and prioritisation against other risks (25(a)(iv)) added. | Paragraph 25(a) does not ask who or how often. It asks for the two added elements. |
 | 2026-12-24 | R_b | Redefined as monitoring (25(a)(v)), changes from the previous period (25(a)(vi)) and the process for opportunities (25(b)). Decision logic removed. Risk-to-response pairing moved to S_b1. | The choice between mitigating, transferring, accepting and controlling comes from the TCFD guidance and is not in paragraph 25. AASB S2 places responses in paragraph 14. |

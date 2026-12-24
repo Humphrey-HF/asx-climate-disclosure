@@ -4,13 +4,13 @@
 
 This repository is between two versions of the study, and the files do not yet agree with each other.
 
-- `codebook.md` is at version 3.0, a draft awaiting approval. It scores fifteen items drawn from AASB S2 in two periods per company. No report has been scored under it.
+- `codebook.md` is at version 3.0, a draft awaiting approval. It scores fourteen items drawn from AASB S2 in two periods per company, and records one descriptive indicator for transition plans. No report has been scored under it.
 - `analysis.py`, `asx50_coding_workbook_v2_2_auditable.xlsx`, `results/` and `figures/` still implement codebook version 2.0, which scored one year of reports against the eleven TCFD recommended disclosures.
 - Every number in this README sits under the heading "Results under codebook version 2.0" and predates version 3.0. Those numbers describe FY2025 reports on a 22-point TCFD scale. They are not results of the before-and-after study and they will be replaced after rescoring.
 
 ## Overview
 
-This project evaluates the quality of climate-related disclosures by forty-four ASX 50 companies before and after climate reporting became mandatory in Australia. Each company is assessed in two consecutive financial years against fifteen disclosure items drawn from AASB S2 *Climate-related Disclosures*, using a transparent 0–2 coding scheme. A crosswalk in the codebook maps every item to one of the eleven recommended disclosures of the Task Force on Climate-related Financial Disclosures (TCFD), so results can be compared with earlier TCFD-based studies.
+This project evaluates the quality of climate-related disclosures by forty-four ASX 50 companies before and after climate reporting became mandatory in Australia. Each company is assessed in two consecutive financial years against fourteen disclosure items drawn from AASB S2 *Climate-related Disclosures*, using a transparent 0–2 coding scheme. A crosswalk in the codebook maps every item to one of the eleven recommended disclosures of the Task Force on Climate-related Financial Disclosures (TCFD), so results can be compared with earlier TCFD-based studies.
 
 The project is designed as a lightweight, auditable research workflow. The qualitative coding remains a human judgement guided by `codebook.md`, while the Python analysis, statistical tables and figures are reproduced from an audited workbook.
 
@@ -19,7 +19,7 @@ The project is designed as a lightweight, auditable research workflow. The quali
 The questions below are proposed for the before-and-after design and are not yet final.
 
 1. **Level:** What was the level and distribution of disclosure scores in the last voluntary period and in the first mandatory period?
-2. **Change:** How did scores change between the two periods, in total and for each of the fifteen items?
+2. **Change:** How did scores change between the two periods, in total and for each of the fourteen items?
 3. **Concentration:** Which items account for the largest remaining score gaps in the first mandatory period?
 4. **Company characteristics:** Is the change in score associated with company size or climate-exposure type?
 
@@ -48,7 +48,7 @@ Each item is scored from 0 to 2:
 - **1:** The disclosure is present but one or more of the elements listed for the item is missing.
 - **2:** Every element listed for the item is present.
 
-The fifteen items are listed below. Each element in the codebook cites the AASB S2 paragraph it comes from.
+The fourteen scored items and the transition plan indicator are listed below. Each element in the codebook cites the AASB S2 paragraph it comes from.
 
 | Item | Short name | AASB S2 paragraphs | TCFD recommended disclosure |
 |---|---|---|---|
@@ -57,7 +57,7 @@ The fifteen items are listed below. Each element in the codebook cites the AASB 
 | S_a | Risks, opportunities and time horizons | 10 | Strategy (a) |
 | S_b1 | Effects on business model, value chain, strategy and decision-making | 13, 14(a)(i)–(iii), 14(b) | Strategy (b) |
 | S_b2 | Effects on financial position, financial performance and cash flows | 15–21 | Strategy (b) |
-| S_tp | Transition plan | 14(a)(iv)–(v) | Strategy (b) |
+| S_tp | Transition plan (descriptive indicator, not in the total) | 14(a)(iv)–(v) | Strategy (b) |
 | S_c | Climate resilience | 22, with Corporations Act s 296D(2B) | Strategy (c) |
 | R_a | Identifying, assessing and prioritising risks | 25(a)(i)–(iv) | Risk Management (a) |
 | R_b | Monitoring risks, process changes, and opportunities | 25(a)(v)–(vi), 25(b) | Risk Management (b) |
@@ -70,6 +70,8 @@ The fifteen items are listed below. Each element in the codebook cites the AASB 
 
 M_fe applies only to companies with asset management, commercial banking or insurance activities, and M_cc applies only to companies with a net emissions target. A company's total is therefore the points it earned as a percentage of the points available to it.
 
+S_tp is recorded and not scored. AASB S2 asks for information about any transition plan an entity has and does not require an entity to have one, so the codebook records whether a plan is disclosed, stated as absent or not mentioned, and how specific a disclosed plan is. The indicator is reported separately from the total.
+
 The complete item-level decision rules and exclusions are documented in `codebook.md`. A score records whether the listed elements are present in the disclosure. It is not a finding on whether a company complied with AASB S2.
 
 ## Work remaining
@@ -78,7 +80,7 @@ The complete item-level decision rules and exclusions are documented in `codeboo
 2. Locate the reports that are not yet in the corpus. These are the reports for the year ended 31 December 2024 for the five December balance dates, and the reports for the first mandatory period for every other company.
 3. Calibrate version 3.0 on ten companies in both periods, as section 10 of the codebook describes.
 4. Score all forty-four companies in both periods and record document, page, note and elements present for every score in a new workbook.
-5. Update `analysis.py` for fifteen items, percentage totals and a paired comparison of the two periods.
+5. Update `analysis.py` for fourteen items, the transition plan indicator, percentage totals and a paired comparison of the two periods.
 6. Replace `results/`, `figures/` and the results section of this README.
 
 ## Results under codebook version 2.0 (FY2025 reports, TCFD items, superseded)
