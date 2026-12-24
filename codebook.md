@@ -98,7 +98,7 @@ SIG is placed with the June balance dates. Its statutory financial year still en
 
 The other balance dates are those recorded in the version 2.2 workbook. I confirm each one against the report for the first mandatory period before scoring it. A company that changed its balance date is placed by the rule above, not by the table.
 
-Version 2.0 scored the most recent financial year ending on or before 31 December 2025 for every company. For the five December balance dates that year is the first mandatory period, and for the other companies in the sample it is the pre-mandate period. Those reports are rescored under version 3.0 in the period they belong to. The five December companies need a report for the year ended 31 December 2024 as well, and every other company needs a report for its first mandatory period. For SIG, the report scored under version 2.0 is checked against the year ended 30 June 2025 before it is reused.
+Version 2.0 scored the most recent financial year ending on or before 31 December 2025 for every company. For the five December balance dates that year is the first mandatory period, and for the other companies in the sample it is the pre-mandate period. Those reports are rescored under version 3.0 in the period they belong to. The five December companies need a report for the year ended 31 December 2024 as well, and every other company needs a report for its first mandatory period. For SIG, both reports are located afresh under the rule above, for the years ended 30 June 2025 and 30 June 2026, and the report scored under version 2.0 is not reused unless it is the report for the year ended 30 June 2025.
 
 ## 4. General rules
 
